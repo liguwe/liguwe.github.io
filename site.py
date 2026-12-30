@@ -21,7 +21,6 @@ HERO = '''<section class="hero">
 <div><h1>所见，所思，所想。</h1><p>李广卫</p></div>
 <img src="assets/hills.svg" alt="">
 </section>'''
-SEARCH = '''<button id="find" title="搜索想法 (⌘ K)" aria-label="搜索想法"><svg><use href="#search"/></svg></button>'''
 EMPTY = '''<div class="empty">
 <svg width="70" height="52" viewBox="0 0 70 52" aria-hidden="true">
 <path d="M6 44h57" stroke-dasharray="2 5"/>
@@ -77,7 +76,7 @@ def build(out, draft=None):
     now = datetime.now(TZ)
     common = dict(year=now.year, base='', title='李广卫 · liguwe.site',
                   description='李广卫的所见、所思、所想。', url=ORIGIN, hero=HERO,
-                  mode='home', main=EMPTY, search='')
+                  mode='home', main=EMPTY)
     if posts:
         years = list(dict.fromkeys(p.year for p in posts))
         tags = list(dict.fromkeys(t for p in posts for t in p.tags))
@@ -86,10 +85,9 @@ def build(out, draft=None):
         if tags:
             filters += '<h2>标签</h2>' + ''.join(f'<button data-tag="{escape(t)}">#{escape(t)}</button>' for t in tags)
         cards = '\n'.join(p.render() for p in posts)
-        common.update(mode='home populated', search=SEARCH, main=f'''
+        common.update(mode='home populated', main=f'''
 <aside aria-label="筛选想法">{filters}</aside>
 <section class="stream">
-<div id="query" hidden><svg><use href="#search"/></svg><input type="search" placeholder="搜索正文或标签" aria-label="搜索正文或标签"><button id="close" aria-label="关闭搜索">×</button></div>
 <div id="none" hidden>没有匹配的想法。<button data-reset>查看全部</button></div>
 {cards}
 </section>''')
@@ -108,7 +106,7 @@ def build(out, draft=None):
             links += f'<a href="../{posts[i-1].slug}/">更新一条</a>'
         main = f'<nav class="jump">{links}</nav>{post.render(True)}'
         title = escape(post.text[:32]) + ' · 李广卫'
-        page = LAYOUT.substitute(common | dict(mode='single', base='../../', hero='', search='',
+        page = LAYOUT.substitute(common | dict(mode='single', base='../../', hero='',
                                   main=main, url=post.url, title=title, description=escape(post.text[:150])))
         (folder/'index.html').write_text(page, encoding='utf8')
         atom.append(f'<entry><title>{escape(post.text[:48])}</title><id>{post.url}</id><link href="{post.url}"/>'
