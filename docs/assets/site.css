@@ -88,7 +88,7 @@ article:target{border-color:var(--accent)}
 #notice:not(:empty){padding:8px 18px}
 dialog{background:none;border:0;padding:0;cursor:zoom-out}
 dialog::backdrop{background:#080b12e6}
-dialog img{display:block;max-width:90vw;max-height:86svh}
+dialog img{display:block;width:90vw;height:86svh;object-fit:contain}
 dialog button{position:fixed;top:10px;right:20px;color:white;font-size:30px}
 @media(max-width:860px){
   .wrap{width:calc(100% - 40px)}

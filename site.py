@@ -12,7 +12,8 @@ from string import Template
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
-ORIGIN = 'https://liguwe.site/'
+CNAME = ROOT/'docs/CNAME'
+ORIGIN = 'https://liguwe.site/' if CNAME.is_file() and CNAME.read_text().strip() == 'liguwe.site' else 'https://liguwe.github.io/'
 TZ = timezone(timedelta(hours=8))
 LAYOUT = Template((ROOT/'layout.html').read_text(encoding='utf8'))
 HERO = '''<section class="hero">
