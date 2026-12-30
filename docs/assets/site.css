@@ -29,7 +29,7 @@ nav,.brand,.tools,footer,footer a,.meta,.tags,#query{display:flex;align-items:ce
 nav,footer,.meta{justify-content:space-between}
 header nav{height:62px;padding:0 20px}
 .brand{gap:9px;color:var(--ink);font:600 23px Georgia,serif;letter-spacing:-.6px}
-.brand .logo-mark{width:26px;height:26px;flex-shrink:0;stroke:none}
+.brand .logo-mark{width:28px;height:28px;flex-shrink:0;stroke:none}
 .tools>*{display:grid;place-items:center;width:41px;height:40px}
 .tools>*:hover,.copy:hover{background:var(--tint);border-radius:6px}
 .tools a{margin-left:10px;position:relative}
@@ -45,14 +45,19 @@ h1{color:color-mix(in srgb,var(--ink) 72%,var(--sub));font:400 clamp(21px,2.1vw,
 .hero img{position:absolute;right:0;bottom:0;width:82%;mix-blend-mode:multiply;pointer-events:none}
 .populated .hero{height:clamp(168px,17vw,206px)}
 .populated .hero img{width:min(64%,610px)}
-footer:before,footer:after{content:'';position:absolute;width:6px;height:6px;border:1px solid var(--rule);background:var(--card);transform:rotate(45deg);top:-5px;z-index:2}
+footer:before,footer:after{content:'';position:absolute;width:6px;height:6px;border:1px solid var(--rule);background:var(--card);transform:rotate(45deg);top:-4px;z-index:2}
 footer:before{left:-5px}
 footer:after{right:-5px}
+.footer-band{position:absolute;left:0;right:0;top:-13px;height:12px;border-top:1px solid var(--rule);background:repeating-linear-gradient(135deg,transparent 0 3px,var(--rule) 3px 4px);pointer-events:none}
+.footer-art{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:url("footer-vignette.svg") center bottom/contain no-repeat}
+[data-theme=dark] .footer-art{filter:invert(1) hue-rotate(180deg) saturate(.85) brightness(1.08);opacity:.7}
+.footer-mark{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:400}
 main{flex:auto;min-width:0;border-top:12px solid transparent;border-image:repeating-linear-gradient(135deg,transparent 0 3px,var(--rule) 3px 4px) 12}
 .empty{display:grid;justify-items:center;gap:15px;color:var(--sub);font-size:15px;letter-spacing:.1em}
 .empty svg{color:var(--accent)}
 .home:not(.populated) .stream{display:grid;place-items:center;min-height:240px;padding:48px 0 72px}
-footer{position:relative;padding:19px 28px;border-top:1px solid var(--rule);color:var(--sub);font-size:13px}
+footer{position:relative;overflow:visible;padding:19px 28px;border-top:1px solid var(--rule);color:var(--sub);font-size:13px;background:linear-gradient(to top,var(--tint) 0%,transparent 90%),linear-gradient(to right,var(--mesh) 1px,transparent 1px),linear-gradient(to bottom,var(--mesh) 1px,transparent 1px);background-size:auto,12px 12px,12px 12px}
+footer>*:not(.footer-art):not(.footer-band){position:relative;z-index:2}
 footer a{gap:7px}
 footer svg:not([width]),.copy svg:not([width]){width:17px;height:17px}
 .home main{padding:0 4% 30px}
@@ -136,7 +141,7 @@ html:has(#viewer[open]){overflow:hidden;overscroll-behavior:none}
   header nav{height:54px;padding:0 6px 0 14px}
   .paper{min-height:calc(100svh - 55px)}
   .brand{font-size:20px;gap:6px}
-  .brand .logo-mark{width:22px;height:22px}
+  .brand .logo-mark{width:24px;height:24px}
   .hero,.populated .hero{height:clamp(168px,46vw,210px);align-items:start;overflow:hidden}
   .hero div{padding:clamp(20px,6vw,32px) 0 0 7%}
   .hero img,.populated .hero img{width:96%;max-width:none}
