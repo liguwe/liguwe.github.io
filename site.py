@@ -8,6 +8,7 @@ from pathlib import Path
 import os
 import re
 import shutil
+import subprocess
 from string import Template
 from tempfile import TemporaryDirectory
 
@@ -120,12 +121,48 @@ def build(out, draft=None):
     print(f'已生成 {len(posts)} 条想法', flush=True)
 
 
+def publish(draft):
+    """只允许从干净、与远端同步的 main 发布一篇，其他草稿不进入构建。"""
+    def git(*args):
+        return subprocess.check_output(['git', *args], text=True).strip()
+
+    if draft.is_symlink() or draft.resolve().parent != ROOT/'drafts' or draft.suffix != '.html':
+        raise SystemExit('请指定 drafts/ 下的一个 HTML 草稿。')
+    post = Thought(draft)
+    target = Path('thoughts')/draft.name
+    if target.exists() or git('status', '--porcelain', '--untracked-files=all'):
+        raise SystemExit('文件已存在或工作区有其他变更，请先单独处理。')
+    remote = git('remote', 'get-url', '--push', '--all', 'origin')
+    if remote not in ('git@github.com:liguwe/liguwe.github.io.git', 'https://github.com/liguwe/liguwe.github.io.git'):
+        raise SystemExit('发布仓库与预期不符。')
+    if git('branch', '--show-current') != 'main' or git('rev-parse', 'HEAD') != git('ls-remote', 'origin', 'refs/heads/main').split()[0]:
+        raise SystemExit('本地 main 与远端未同步，请先核对。')
+    content = draft.read_text(encoding='utf8')
+    print(remote, 'main', git('var', 'GIT_AUTHOR_IDENT'), sep='\n')
+    print(post.url, content, sep='\n')
+    if input('以上内容会公开。输入 publish 确认发布，直接回车取消：') != 'publish':
+        return
+    target.parent.mkdir(exist_ok=True)
+    with target.open('x', encoding='utf8') as f:
+        f.write(content)
+    build(Path('docs'))
+    files = [str(target), 'docs/index.html', 'docs/feed.xml', f'docs/p/{post.slug}/index.html']
+    files += git('diff', '--name-only', '--', 'docs/p').splitlines()
+    git('add', '--', *files)
+    git('diff', '--cached', '--check')
+    print(git('diff', '--cached', '--stat'))
+    print(git('commit', '--only', '-m', f'feat(随想): 发布 {post.date:%Y 年 %m 月 %d 日 %H 时 %M 分}的记录', '--', *files))
+    git('push', 'origin', 'main')
+    print('已推送，等待 GitHub Pages 部署。', post.url)
+
+
 def main():
     os.chdir(ROOT)
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest='command', required=True)
     sub.add_parser('new')
     sub.add_parser('build')
+    sub.add_parser('publish').add_argument('draft', type=Path)
     preview = sub.add_parser('preview')
     preview.add_argument('draft', nargs='?', type=Path)
     preview.add_argument('--port', type=int, default=7001)
@@ -136,6 +173,8 @@ def main():
         with path.open('x', encoding='utf8') as f:
             f.write('<!-- tags: -->\n<p></p>\n')
         print(path)
+    elif args.command == 'publish':
+        publish(args.draft)
     elif args.command == 'build':
         build(Path('docs'))
     else:
