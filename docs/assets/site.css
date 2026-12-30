@@ -37,14 +37,14 @@ header nav{height:62px;padding:0 20px}
 .paper{min-height:calc(100svh - 63px);display:flex;flex-direction:column;position:relative}
 body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(to right,var(--mesh) 1px,transparent 1px),linear-gradient(to bottom,var(--mesh) 1px,transparent 1px);background-size:12px 12px}
 .paper{background:var(--paper)}
-.hero{display:flex;align-items:center;position:relative;height:clamp(250px,26vw,340px);background:linear-gradient(to right,var(--mesh) 1px,transparent 1px),linear-gradient(to bottom,var(--mesh) 1px,transparent 1px),linear-gradient(155deg,var(--paper) 14%,var(--tint));background-size:16px 16px,16px 16px,auto;border-bottom:1px solid var(--rule)}
-.hero div{position:relative;z-index:1;padding-left:9%}
-h1{font:600 clamp(38px,4vw,54px)/1.4 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.13em}
-.hero p{letter-spacing:.16em;margin-top:12px;color:var(--sub)}
+.hero{display:flex;align-items:center;position:relative;height:clamp(232px,23vw,292px);background:linear-gradient(to right,var(--mesh) 1px,transparent 1px),linear-gradient(to bottom,var(--mesh) 1px,transparent 1px),linear-gradient(155deg,var(--paper) 14%,var(--tint));background-size:16px 16px,16px 16px,auto;border-bottom:1px solid var(--rule)}
+.hero div{position:relative;z-index:1;padding-left:8%}
+h1{color:color-mix(in srgb,var(--ink) 72%,var(--sub));font:400 clamp(21px,2.1vw,27px)/1.6 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.09em}
+.hero p{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.19em;margin-top:14px;color:var(--sub)}
+.hero p:before{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
 .hero img{position:absolute;right:0;bottom:0;width:82%;mix-blend-mode:multiply;pointer-events:none}
 .populated .hero{height:224px}
 .populated .hero img{width:min(73%,705px)}
-.populated h1{font-size:40px}
 .hero:before,.hero:after,footer:before,footer:after{content:'';position:absolute;width:6px;height:6px;border:1px solid var(--rule);background:var(--card);transform:rotate(45deg);top:-5px;z-index:2}
 .hero:before,footer:before{left:-5px}
 .hero:after,footer:after{right:-5px}
@@ -108,8 +108,8 @@ dialog button{position:fixed;top:10px;right:20px;color:white;font-size:30px}
   .hero,.populated .hero{height:clamp(234px,64vw,300px);align-items:start;overflow:hidden}
   .hero div{padding:clamp(24px,7vw,38px) 0 0 7%}
   .hero img,.populated .hero img{width:122%;max-width:none}
-  h1,.populated h1{font-size:32px}
-  .hero p{font-size:14px;margin-top:5px}
+  h1{font-size:20px}
+  .hero p{font-size:12px;margin-top:8px}
   .home:not(.populated) main{min-height:190px;padding:36px 0 48px}
   footer{padding:16px 18px}
   .populated main{padding:0 12px 30px}

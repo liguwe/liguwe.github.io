@@ -18,7 +18,7 @@ ORIGIN = 'https://liguwe.site/' if CNAME.is_file() and CNAME.read_text().strip()
 TZ = timezone(timedelta(hours=8))
 LAYOUT = Template((ROOT/'layout.html').read_text(encoding='utf8'))
 HERO = '''<section class="hero">
-<div><h1>李广卫</h1><p>所见，所思，所想。</p></div>
+<div><h1>所见，所思，所想。</h1><p>李广卫</p></div>
 <img src="assets/hills.svg" alt="">
 </section>'''
 SEARCH = '''<button id="find" title="搜索想法 (⌘ K)" aria-label="搜索想法"><svg><use href="#search"/></svg></button>'''
