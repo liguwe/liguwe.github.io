@@ -3,36 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>$title</title>
-<meta name="description" content="$description">
+<title>李广卫 · liguwe.site</title>
+<meta name="description" content="李广卫的所见、所思、所想。">
 <link rel="canonical" href="$url">
-<link rel="icon" type="image/svg+xml" href="${base}assets/favicon.svg">
-<link rel="alternate icon" href="${base}assets/favicon.png">
-<link rel="alternate" type="application/atom+xml" title="李广卫" href="${base}feed.xml">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="alternate icon" href="assets/favicon.png">
+<link rel="alternate" type="application/atom+xml" title="李广卫" href="feed.xml">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
-<link rel="stylesheet" href="${base}assets/site.css?v=3">
-<script defer src="${base}assets/site.js?v=2"></script>
+<link rel="stylesheet" href="assets/site.css?v=7">
+<script defer src="assets/site.js?v=5"></script>
+<script defer src="assets/gallery.js?v=1"></script>
 </head>
 <body class="$mode">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="filter-all" viewBox="0 0 24 24"><g stroke="none" fill="currentColor"><rect x="2" y="2" width="8.5" height="8.5" rx="2"/><rect x="13.5" y="2" width="8.5" height="8.5" rx="2"/><rect x="2" y="13.5" width="8.5" height="8.5" rx="2"/><rect x="13.5" y="13.5" width="8.5" height="8.5" rx="2"/></g></symbol>
+ <symbol id="filter-year" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 2.5v5m9-5v5M3 10h18"/></symbol>
+ <symbol id="filter-tag" viewBox="0 0 24 24"><path d="M10 3 6.5 21M17.5 3 14 21M4 8.5h17M3 15.5h17" stroke-width="2.2"/></symbol>
  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 13.5A9 9 0 0 1 10.6 3a9 9 0 1 0 9.9 10.5Z"/></symbol>
  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
  <symbol id="link" viewBox="0 0 24 24"><path d="M9 15l6-6m-5-2 3-3c5-5 12 2 7 7l-3 3m-3 3-3 3c-5 5-12-2-7-7l3-3"/></symbol>
  <symbol id="rss" viewBox="0 0 24 24"><path d="M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10"/><circle cx="5" cy="19" r="1.5" fill="currentColor"/></symbol>
 </svg>
 <header><nav class="wrap">
- <a class="brand" href="${base}index.html"><svg class="logo-mark" width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="15.5" stroke="var(--accent)" stroke-width="1.4" opacity=".82"/><text x="18" y="25.2" text-anchor="middle" fill="var(--accent)" stroke="none" font-family="'Songti SC','STSong','Noto Serif CJK SC',serif" font-size="20.5" font-weight="600">亦</text></svg>liguwe.site</a>
+ <a class="brand" href="index.html"><svg class="logo-mark" width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true"><text x="18" y="27.5" text-anchor="middle" fill="var(--accent)" stroke="none" font-family="'Songti SC','STSong','Noto Serif CJK SC',serif" font-size="27" font-weight="600">亦</text></svg>liguwe.site</a>
  <div class="tools">
  <button id="theme" aria-label="切换深浅色"><svg class="moon"><use href="#moon"/></svg><svg class="sun"><use href="#sun"/></svg></button>
  <a href="https://github.com/liguwe" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 21v-3q0-1 .8-1.8C4.4 15.7 3 13.4 3 10c0-1.6.6-3 1.7-4.1-.4-1.4-.3-2.3.2-3.4 1.5 0 2.8.8 3.8 1.5a13 13 0 0 1 6.6 0c1-.7 2.3-1.5 3.8-1.5.5 1.1.6 2 .2 3.4C20.4 7 21 8.4 21 10c0 3.4-1.4 5.7-6.8 6.2Q15 17 15 18v3M9 19c-5 2-4-3-7-3"/></svg></a>
  </div>
 </nav></header>
 <div class="wrap paper">
-$hero
+<section class="hero">
+<div><h1>所见，所思，所想。</h1><p>李广卫</p></div>
+<img src="assets/hills.svg" alt="">
+</section>
 <main>$main</main>
-<footer><span>© $year liguwe.site</span><a href="${base}feed.xml"><svg><use href="#rss"/></svg>订阅</a></footer>
+<footer><span>亦@238</span><a href="feed.xml"><svg><use href="#rss"/></svg>订阅</a></footer>
 </div>
-<dialog id="viewer" aria-label="放大图片"><button aria-label="关闭图片">×</button><img alt=""></dialog>
+<dialog id="viewer" aria-label="图片预览">
+ <div class="slides"></div>
+ <button class="dismiss" autofocus aria-label="关闭图片"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button>
+ <button class="prev" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>
+ <button class="next" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button>
+ <div class="position" role="status" aria-atomic="true" hidden></div>
+</dialog>
 <div id="notice" role="status"></div>
 </body>
 </html>

@@ -5,34 +5,18 @@ $('#theme').onclick = () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
   try { localStorage.theme = root.dataset.theme } catch {}
 }
-const viewer = $('#viewer')
-viewer.onclick = () => viewer.close()
-for (const img of $$('.body img')) {
-  if (img.closest('a,button')) continue
-  img.tabIndex = 0
-  img.onclick = () => {
-    const target = viewer.querySelector('img')
-    target.src = img.currentSrc || img.src
-    target.alt = img.alt
-    viewer.showModal()
-  }
-  img.onkeydown = e => { if (e.key === 'Enter') img.click() }
-}
 let timeout
 for (const btn of $$('.copy')) btn.onclick = async () => {
+  const url = location.protocol === 'file:' ? btn.dataset.url :
+    new URL('./#' + btn.closest('article').id, location.href).href
   try {
-    await navigator.clipboard.writeText(btn.dataset.url)
+    await navigator.clipboard.writeText(url)
     $('#notice').textContent = '链接已复制'
     clearTimeout(timeout)
     timeout = setTimeout(() => $('#notice').textContent = '', 1800)
-  } catch { window.prompt('复制这条想法的链接', btn.dataset.url) }
+  } catch { window.prompt('复制这条想法的链接', url) }
 }
-if ($('.single')) {
-  for (const tag of $$('.tag')) tag.onclick = () => {
-    location.href = '../../index.html?tag=' + encodeURIComponent(tag.dataset.tag)
-  }
-}
-if ($('aside')) {
+if ($('.home.populated')) {
   const cards = $$('article').map(el => ({
     el, tags:[...el.querySelectorAll('.tag')].map(t => t.dataset.tag)
   }))
@@ -67,20 +51,37 @@ if ($('aside')) {
   }
   window.addEventListener('popstate', filter)
   filter()
-  // Long-content 250px clamping (flomo rhythm) on home stream only — never clip photo-only cards
+  // Hidden cards are measured when they first appear. Keep manual expansion across filters.
+  const observer = new ResizeObserver(entries => {
+    for (const { target: body, contentRect } of entries) {
+      if (contentRect.height <= 290) continue
+      observer.unobserve(body)
+      addToggle(body)
+    }
+  })
   for (const body of $$('article .body')) {
-    if (body.scrollHeight <= 290) continue
     if (body.querySelector('img,video,iframe') && body.textContent.trim().length < 180) continue
-    body.classList.add('is-clamped')
+    observer.observe(body)
+  }
+  function addToggle(body) {
     const btn = document.createElement('button')
     btn.type = 'button'
     btn.className = 'clamp-toggle'
-    btn.textContent = '展开'
+    const article = body.closest('article')
+    function setExpanded(expanded) {
+      body.classList.toggle('is-clamped', !expanded)
+      btn.setAttribute('aria-expanded', String(expanded))
+      btn.textContent = expanded ? '收起' : '展开'
+    }
+    setExpanded(location.hash === '#' + article.id)
     btn.onclick = () => {
-      const clamped = body.classList.toggle('is-clamped')
-      btn.textContent = clamped ? '展开' : '收起'
-      if (clamped) body.closest('article')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      const expand = body.classList.contains('is-clamped')
+      setExpanded(expand)
+      if (!expand) article.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
     }
     body.after(btn)
   }
+  window.addEventListener('hashchange', () => {
+    $('article:target .clamp-toggle[aria-expanded="false"]')?.click()
+  })
 }
