@@ -75,6 +75,8 @@ class Post:
 def filter_button(kind, label, count):
     label = escape(label)
     attr = 'data-reset' if kind == 'all' else f'data-{kind}="{label}"'
+    if kind == 'all' and not count:
+        attr += ' class="current" aria-pressed="true" disabled'
     return (f'<button {attr}><svg width="16" height="16" aria-hidden="true"><use href="#filter-{kind}"/></svg>'
             f'{label}<span class="count" aria-hidden="true">{count}</span></button>')
 
@@ -86,22 +88,17 @@ def build(out):
     posts = sorted((Post(row) for row in rows), key=lambda post: post.slug, reverse=True)
     if len({post.slug for post in posts}) != len(posts):
         raise ValueError('公开编号重复')
-    mode, main = 'home', EMPTY
-    if posts:
-        years = Counter(p.year for p in posts)
-        tags = Counter(t for p in posts for t in p.tags)
-        filters = ''
-        if len(years) > 1:
-            filters += '<h2>年份</h2>' + ''.join(filter_button('year', y, n) for y, n in years.items())
-        if tags and len(posts) > 1:
-            filters += '<h2>标签</h2>' + ''.join(filter_button('tag', t, n) for t, n in tags.items())
-        if filters:
-            reset = filter_button('all', '全部想法', len(posts))
-            filters = f'<aside aria-label="筛选想法">{reset}{filters}</aside>'
-        mode = 'home populated' if filters and len(posts) > 3 else 'home populated compact'
-        cards = '\n'.join(p.render() for p in posts)
-        main = f'''
-{filters}
+    years = Counter(p.year for p in posts)
+    tags = Counter(t for p in posts for t in p.tags)
+    filters = filter_button('all', '全部想法', len(posts))
+    if years:
+        filters += '<h2>年份</h2>' + ''.join(filter_button('year', y, n) for y, n in years.items())
+    if tags:
+        filters += '<h2>标签</h2>' + ''.join(filter_button('tag', t, n) for t, n in tags.items())
+    mode = 'home populated' if posts else 'home'
+    cards = '\n'.join(p.render() for p in posts) or EMPTY
+    main = f'''
+<aside aria-label="筛选想法">{filters}</aside>
 <section class="stream">
 <div id="none" hidden>没有匹配的想法。<button data-reset>查看全部</button></div>
 {cards}

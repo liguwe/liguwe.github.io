@@ -51,11 +51,11 @@ footer:after{right:-5px}
 main{flex:auto;min-width:0;border-top:12px solid transparent;border-image:repeating-linear-gradient(135deg,transparent 0 3px,var(--rule) 3px 4px) 12}
 .empty{display:grid;justify-items:center;gap:15px;color:var(--sub);font-size:15px;letter-spacing:.1em}
 .empty svg{color:var(--accent)}
-.home:not(.populated) main{display:grid;place-items:center;min-height:240px;padding:48px 0 72px}
+.home:not(.populated) .stream{display:grid;place-items:center;min-height:240px;padding:48px 0 72px}
 footer{position:relative;padding:19px 28px;border-top:1px solid var(--rule);color:var(--sub);font-size:13px}
 footer a{gap:7px}
 footer svg:not([width]),.copy svg:not([width]){width:17px;height:17px}
-.populated main{padding:0 4% 30px}
+.home main{padding:0 4% 30px}
 aside{display:flex;gap:6px;padding:18px 0;overflow:auto;font-size:14px}
 aside button{flex:none;white-space:nowrap;padding:4px 10px;border-radius:8px}
 aside button.current{font-weight:600;background:color-mix(in srgb,var(--accent) 10%,var(--paper))}
@@ -63,18 +63,16 @@ aside button:not(.current):hover{background:color-mix(in srgb,var(--ink) 5%,tran
 aside h2,aside svg,aside .count{display:none}
 aside [data-tag]::before{content:"#"}
 .stream{min-width:0}
-.stream:only-child{padding-top:20px}
 @media(min-width:861px){
-  .compact main{padding:12px max(5%, (100% - 800px) / 2) 60px}
-  .populated:not(.compact) main{display:grid;grid-template-columns:1fr minmax(0,3.7fr);align-items:start;padding:34px 5% 60px 3%;gap:5%}
-  .populated:not(.compact) aside{display:grid;position:sticky;top:93px;max-height:calc(100svh - 115px);gap:0;padding:3px;margin:-3px}
-  .populated:not(.compact) aside button{display:flex;align-items:center;gap:11px;min-height:36px;padding:5px 12px;text-align:left;line-height:20px;white-space:normal;overflow-wrap:anywhere;transition:background-color .12s}
-  .populated:not(.compact) aside h2{display:block;font-size:12px;color:var(--sub);margin:21px 12px 6px;font-weight:500}
-  .populated:not(.compact) aside [data-tag]::before{content:none}
-  .populated:not(.compact) aside svg{display:block;flex:none;color:var(--sub);opacity:.8}
-  .populated:not(.compact) aside .current svg{color:var(--accent);opacity:1}
-  .populated:not(.compact) aside .count{display:block;margin-left:auto;font:12px var(--mono);color:var(--sub);opacity:0;transition:opacity .12s}
-  .populated:not(.compact) aside button:is(:hover,:focus-visible) .count{opacity:1}
+  .home main{display:grid;grid-template-columns:1fr minmax(0,3.7fr);align-items:start;padding:34px 5% 60px 3%;gap:5%}
+  aside{display:grid;position:sticky;top:93px;max-height:calc(100svh - 115px);gap:0;padding:3px;margin:-3px}
+  aside button{display:flex;align-items:center;gap:11px;min-height:36px;padding:5px 12px;text-align:left;line-height:20px;white-space:normal;overflow-wrap:anywhere;transition:background-color .12s}
+  aside h2{display:block;font-size:12px;color:var(--sub);margin:21px 12px 6px;font-weight:500}
+  aside [data-tag]::before{content:none}
+  aside svg{display:block;flex:none;color:var(--sub);opacity:.8}
+  aside .current svg{color:var(--accent);opacity:1}
+  aside .count{display:block;margin-left:auto;font:12px var(--mono);color:var(--sub);opacity:0;transition:opacity .12s}
+  aside button:is(:hover,:focus-visible) .count{opacity:1}
   aside button:focus-visible{outline-offset:0}
 }
 article{padding:16px 22px 18px;border:1px solid var(--rule);border-radius:8px;background:var(--card);margin-bottom:12px;overflow-wrap:anywhere;transition:border-color .15s}
@@ -144,9 +142,9 @@ html:has(#viewer[open]){overflow:hidden;overscroll-behavior:none}
   .hero img,.populated .hero img{width:96%;max-width:none}
   h1{font-size:20px}
   .hero p{font-size:12px;margin-top:8px}
-  .home:not(.populated) main{min-height:190px;padding:36px 0 48px}
+  .home:not(.populated) .stream{min-height:190px;padding:36px 0 48px}
   footer{padding:16px 18px}
-  .populated main{padding:0 12px 30px}
+  .home main{padding:0 12px 30px}
   article{padding:14px 16px 16px;margin-bottom:10px}
   .body{font-size:15.5px}
   .meta{font-size:12px;margin-bottom:6px}

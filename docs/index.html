@@ -10,11 +10,11 @@
 <link rel="alternate icon" href="assets/favicon.png">
 <link rel="alternate" type="application/atom+xml" title="李广卫" href="feed.xml">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
-<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/site.css?v=8">
 <script defer src="assets/site.js?v=5"></script>
 <script defer src="assets/gallery.js?v=1"></script>
 </head>
-<body class="home populated compact">
+<body class="home populated">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <symbol id="filter-all" viewBox="0 0 24 24"><g stroke="none" fill="currentColor"><rect x="2" y="2" width="8.5" height="8.5" rx="2"/><rect x="13.5" y="2" width="8.5" height="8.5" rx="2"/><rect x="2" y="13.5" width="8.5" height="8.5" rx="2"/><rect x="13.5" y="13.5" width="8.5" height="8.5" rx="2"/></g></symbol>
  <symbol id="filter-year" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 2.5v5m9-5v5M3 10h18"/></symbol>
@@ -37,7 +37,7 @@
 <img src="assets/hills.svg" alt="">
 </section>
 <main>
-
+<aside aria-label="筛选想法"><button data-reset><svg width="16" height="16" aria-hidden="true"><use href="#filter-all"/></svg>全部想法<span class="count" aria-hidden="true">1</span></button><h2>年份</h2><button data-year="2026"><svg width="16" height="16" aria-hidden="true"><use href="#filter-year"/></svg>2026<span class="count" aria-hidden="true">1</span></button></aside>
 <section class="stream">
 <div id="none" hidden>没有匹配的想法。<button data-reset>查看全部</button></div>
 <article data-year="2026" id="t20261230-115520">
