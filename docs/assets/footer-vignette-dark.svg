@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 66" preserveAspectRatio="xMidYMax meet" fill="none" stroke="#4d967b" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(480 65)" opacity=".72">
+    <path d="M-95 0q42-11 95-10t95 10" stroke-opacity=".42" stroke-width="1.1"/>
+    <path d="M-46-4v-20m0-3-3 7 2-1-4 6 3 0-4 7 4-1-5 6 7-2 6 2-4-6 3 1-4-7 2 1-3-6 2 1z" fill="#1f4d3c" fill-opacity=".8" stroke-width=".9"/>
+    <path d="M-32-3v-13m0-2-2 5 1 0-3 4 2 0-3 5 3-1-3 4 5-1 4 1-3-4 2 0-3-5 2 0-2-4 1 0z" fill="#1f4d3c" fill-opacity=".65" stroke-width=".8"/>
+    <path d="M-12-4v-13l9-9 9 9v13z" fill="#1b2a24" stroke-width="1.1"/>
+    <path d="M-3-26h22l10 9H6z" fill="#255744" fill-opacity=".9" stroke-width="1"/>
+    <path d="M6-4v-13h21v13z" fill="#172620" stroke-width="1"/>
+    <path d="M-5-4v-7h4v7" fill="#0f1815" stroke="none"/>
+    <path d="M9-11h3v3H9zm7 0h3v3h-3z" fill="#f0c879" fill-opacity=".88" stroke="none"/>
+    <path d="M36-3v-16m0-2-2 6 1-1-3 5 2 0-3 6 3-1-4 5 6-2 5 2-3-5 2 1-3-6 2 0-3-5 1 1z" fill="#1f4d3c" fill-opacity=".72" stroke-width=".85"/>
+  </g>
+</svg>

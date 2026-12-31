@@ -52,6 +52,6 @@
  <use href="#pine" transform="translate(749 215) scale(1.42)"/>
  <use href="#pine" transform="translate(779 220) scale(1.84)"/>
  <use href="#pine" transform="translate(811 217) scale(1.17)"/>
- <path d="M622 260q88-59 218-48v48" fill="#5d9e86"/>
+ <path d="M622 260q88-59 218-48v48Z" fill="#5d9e86" stroke="none"/>
  <path d="M662 260q68-41 178-42m-143 42q48-27 143-34m-106 34q36-18 106-25m-65 25q20-10 65-15" stroke="#e2f2eb"/>
 </svg>
