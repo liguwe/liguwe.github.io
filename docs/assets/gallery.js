@@ -39,7 +39,8 @@ function setupGallery(viewer) {
       slide.className = 'slide'
       const full = new Image()
       full.alt = img.alt
-      full.src = img.currentSrc || img.src
+      const sourceUrl = img.dataset.full || img.currentSrc || img.src
+      full.src = sourceUrl
       full.draggable = false
       slide.append(full)
       return slide
@@ -52,11 +53,11 @@ function setupGallery(viewer) {
 
   for (const card of document.querySelectorAll('.stream > article')) {
     const images = [...card.querySelectorAll('.body img')].filter(img => !img.closest('a,button'))
-    for (const img of images) {
+    for (const [i, img] of images.entries()) {
       img.tabIndex = 0
       img.setAttribute('role', 'button')
       img.setAttribute('aria-haspopup', 'dialog')
-      if (!img.alt && !img.hasAttribute('aria-label')) img.setAttribute('aria-label', '放大图片')
+      if (!img.alt && !img.hasAttribute('aria-label')) img.setAttribute('aria-label', '放大图片 ' + (i + 1) + ' / ' + images.length)
       img.onclick = () => openGroup(images, img)
       img.onkeydown = e => {
         if (e.key === 'Enter' || e.key === ' ') {

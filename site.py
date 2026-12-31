@@ -25,9 +25,41 @@ EMPTY = '''<div class="empty">
 <p>还没有公开的想法</p></div>'''
 
 
+def styled_text(content, styles):
+    """只生成已知格式，笔记内容始终按纯文本转义。"""
+    if not isinstance(styles, list):
+        raise ValueError('正文样式必须是数组')
+    marks = {}
+    for start, end, tag in styles:
+        if (tag not in ('strong', 'mark', 'u') or type(start) is not int or type(end) is not int
+                or not 0 <= start < end <= len(content)):
+            raise ValueError('正文样式或范围无效')
+        marks.setdefault(start, []).append((tag, True))
+        marks.setdefault(end, []).append((tag, False))
+    parts, active = [], []
+    previous = 0
+    for pos in sorted(set(marks) | {len(content)}):
+        parts.append(escape(content[previous:pos]))
+        before = active.copy()
+        for tag, opening in marks.get(pos, []):
+            if opening:
+                active.append(tag)
+            else:
+                active.remove(tag)
+        shared = 0
+        for a, b in zip(before, active):
+            if a != b:
+                break
+            shared += 1
+        parts.extend(f'</{tag}>' for tag in reversed(before[shared:]))
+        parts.extend(f'<{tag}>' for tag in active[shared:])
+        previous = pos
+    return ''.join(parts).replace('\n', '<br>')
+
+
 class Post:
     def __init__(self, row):
-        if not isinstance(row, dict) or set(row) != {'id', 'created_at', 'content', 'tags', 'images'}:
+        if not isinstance(row, dict) or set(row) - {'styles'} != {'id', 'created_at', 'content', 'tags', 'images'}:
             raise ValueError('公开稿字段必须为 id、created_at、content、tags、images')
         self.slug = row['id']
         self.date = datetime.fromisoformat(row['created_at'].replace('Z', '+00:00'))
@@ -52,16 +84,26 @@ class Post:
         if re.search(r'#liguwe\.site\b|flomoapp\.com|flomo://|[\x00-\x08\x0b-\x0c\x0e-\x1f]', content, re.I):
             raise ValueError('正文含控制标签、内部地址或非法字符')
         self.text = ' '.join(content.split()) or '图片'
-        parts = ['<p>' + escape(para).replace('\n', '<br>') + '</p>'
-                 for para in re.split(r'\n[ \t]*\n+', content) if para]
+        formatted = styled_text(content, row.get('styles', []))
+        parts = [f'<p>{formatted}</p>'] if content else []
+        thumbnails = []
+        feed = parts.copy()
         for url in images:
             if not isinstance(url, str) or not re.fullmatch(r'/media/' + self.slug + r'/[a-z0-9_-]+\.webp', url):
                 raise ValueError('图片必须存放在本条笔记的 media 目录中')
             path = ROOT / 'docs' / url.lstrip('/')
             if not path.is_file() or path.resolve() != path:
                 raise ValueError(f'图片缺失或路径异常 {url}')
-            parts.append(f'<img src="{url}" alt="" loading="lazy" decoding="async">')
+            feed.append(f'<img src="{url}" alt="" loading="lazy" decoding="async">')
+            thumb = url.removesuffix('.webp') + '-thumb.webp'
+            small = ROOT / 'docs' / thumb.lstrip('/')
+            if not small.is_file() or small.resolve() != small:
+                thumb = url
+            thumbnails.append(f'<img src="{thumb}" data-full="{url}" alt="" loading="lazy" decoding="async">')
+        if thumbnails:
+            parts.append('<div class="gallery">' + ''.join(thumbnails) + '</div>')
         self.html = '\n'.join(parts)
+        self.feed_html = '\n'.join(feed)
 
     def render(self):
         tags = ''.join(f'<button class="tag" data-tag="{escape(t)}">#{escape(t)}</button>' for t in self.tags)
@@ -110,7 +152,7 @@ def build(out):
             f'<updated>{(posts[0].date if posts else datetime(2026,12,30,10,41,tzinfo=TZ)).isoformat()}</updated>']
     for post in posts:
         atom.append(f'<entry><title>{escape(post.text[:48])}</title><id>{post.url}</id><link href="{post.url}"/>'
-                    f'<updated>{post.date.isoformat()}</updated><content type="html" xml:base="{ORIGIN}">{escape(post.html)}</content></entry>')
+                    f'<updated>{post.date.isoformat()}</updated><content type="html" xml:base="{ORIGIN}">{escape(post.feed_html)}</content></entry>')
     (out/'feed.xml').write_text('\n'.join(atom+['</feed>\n']), encoding='utf8')
     print(f'已生成 {len(posts)} 条想法', flush=True)
 

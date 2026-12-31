@@ -96,6 +96,13 @@ article:hover .copy,article:focus-within .copy{opacity:1}
 .body blockquote{border-left:3px solid var(--accent);padding-left:1em;margin-inline:0;color:var(--sub)}
 .body img,.body video,.body svg,.body iframe{max-width:100%}
 .body img{height:auto;display:block;cursor:zoom-in;border-radius:5px}
+.body strong{font-weight:700}
+.body u{text-underline-offset:.18em;text-decoration-thickness:1px}
+.body mark{color:inherit;background:#ffed9c;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+[data-theme=dark] .body mark{background:#70581d;color:#fff5cb}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:350px}
+.body p+.gallery{margin-top:10px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:var(--tint)}
 .body pre{overflow:auto;padding:14px;background:var(--tint)}
 .body table{display:block;overflow:auto}
 .tags{margin-top:11px;gap:6px;flex-wrap:wrap}
@@ -115,7 +122,7 @@ html:has(#viewer[open]){overflow:hidden;overscroll-behavior:none}
 #viewer .slides{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;scroll-snap-type:x mandatory;scrollbar-width:none;width:100%;height:100%}
 #viewer .slides::-webkit-scrollbar{display:none}
 #viewer .slide{flex:0 0 100%;height:100%;display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr);scroll-snap-align:center;scroll-snap-stop:always;padding:calc(var(--top) + 40px) 86px calc(var(--foot) + 50px)}
-#viewer img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;user-select:none;-webkit-user-drag:none;border-radius:4px}
+#viewer img{width:auto;height:auto;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:scale-down;user-select:none;-webkit-user-drag:none}
 #viewer button{display:grid;place-items:center;position:absolute;top:50%;right:auto;transform:translateY(-50%);width:var(--control);height:var(--control);color:white;background:#ffffff12;border-radius:50%;transition:background-color .15s}
 #viewer button svg{width:22px;height:22px}
 #viewer button:focus-visible{outline:2px solid #95efd0}
